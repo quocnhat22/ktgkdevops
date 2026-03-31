@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>DevOps App</h2>
+
+<input id="name" placeholder="Enter name">
+<button onclick="addUser()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+const API = "http://localhost:3000";
+
+async function load() {
+    const res = await fetch(API + "/users");
+    const data = await res.json();
+
+    document.getElementById("list").innerHTML =
+        data.map(u => `<li>${u.name}</li>`).join("");
+}
+
+async function addUser() {
+    const name = document.getElementById("name").value;
+
+    await fetch(API + "/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name })
+    });
+
+    load();
+}
+
+load();
+</script>
+
+</body>
+</html>

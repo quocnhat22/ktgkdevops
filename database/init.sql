@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS devops_db;
+
+USE devops_db;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255)
+);
