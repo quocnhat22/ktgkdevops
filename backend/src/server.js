@@ -30,9 +30,9 @@ app.get('/health', (req, res) => {
 // about
 app.get('/about', (req, res) => {
     res.json({
-        name: "YOUR NAME",
-        studentId: "YOUR ID",
-        class: "YOUR CLASS"
+        name: "Trần QUốc Nhật",
+        studentId: "2251220046",
+        class: "CNTT"
     });
 });
 
